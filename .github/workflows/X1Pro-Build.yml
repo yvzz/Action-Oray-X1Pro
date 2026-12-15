@@ -50,8 +50,8 @@ on:
 
 env:
   SOURCE_REPO: https://github.com/immortalwrt/immortalwrt
-  SOURCE_REF: v25.12.1
-  SOURCE_COMMIT: a3378d1a2c15beb2faf4b0bce9c00f07143efa29
+  SOURCE_REF: v25.12.2
+  SOURCE_COMMIT: 4fc16f2985a358bd43bb522e43f05395fcbd6ed5
   FEEDS_CONF: feeds.conf.default
   DEVICE_SETUP: diy-part1.sh
   PROXY: ${{ inputs.proxy || 'none' }}

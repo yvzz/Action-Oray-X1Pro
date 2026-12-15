@@ -84,18 +84,19 @@ else
 	echo "WARNING: failed to clone luci-app-pushbot; firmware will build without PushBot" >&2
 fi
 
-# ---- NPC 升级到 0.34 (djylb/nps-openwrt) ----
+# ---- NPC (djylb/nps-openwrt，跟随上游 master 最新版) ----
 # 上游 immortalwrt/packages 的 net/nps 是 Go 源码编译、版本停在 0.26.24，且同一个包
-# 同时产出 npc + nps。改用 djylb 的 npc 包（0.34.7，下载官方预编译二进制；
+# 同时产出 npc + nps。改用 djylb 的 npc 包（下载官方预编译二进制；
 # aarch64 → arm64 资产 linux_arm64_client.tar.gz）。
-# npc 0.34 废弃了 -config=<文件> 的启动方式，改用纯命令行参数
+# npc 0.34 起废弃了 -config=<文件> 的启动方式，改用纯命令行参数
 # （-server= -vkey= -type= -dns_server= -log=），旧版 init 与 LuCI 配置项不兼容，
 # 故旧的 files/ npc 界面文件已移除，改由 luci-app-npc 包提供。
 # 必须移除 feeds 的 net/nps：它同时定义 npc，否则 npc 会有两个提供者导致冲突。
+# 注意：服务端 NPS 与客户端 npc 版本需配套（0.35 起协议不向下兼容旧版服务端）。
 NPS_OPENWRT_TARGET="$OPENWRT/package/nps-openwrt"
 rm -rf "$NPS_OPENWRT_TARGET"
 if git clone --depth 1 https://github.com/djylb/nps-openwrt "$NPS_OPENWRT_TARGET"; then
-	echo "[ok] cloned nps-openwrt (npc 0.34.7)"
+	echo "[ok] cloned nps-openwrt (npc, 跟随上游 master)"
 	rm -rf "$NPS_OPENWRT_TARGET/nps" "$NPS_OPENWRT_TARGET/luci-app-nps"
 	removed=0
 	for d in "$OPENWRT"/package/feeds/*/npc "$OPENWRT"/package/feeds/*/nps; do
@@ -163,9 +164,9 @@ else
 	echo "WARNING: rust Makefile not found at $RUST_MK; rust host-compile may fail with 404" >&2
 fi
 
-# ---- Fix: dl/ 缓存被上游改版污染后无法自愈（npc 0.34.7 -> 0.34.9 触发过一次）----
+# ---- Fix: dl/ 缓存被上游改版污染后无法自愈（npc 小版本升级触发过一次）----
 # download.pl 遇到「本地已有同名文件、但 hash 与 Makefile 要求不一致」时，正确行为是
-# 删除旧文件后重新下载。immortalwrt v25.12.1 这份脚本把 die 写在了 unlink 之前：
+# 删除旧文件后重新下载。immortalwrt 25.12 系列这份脚本把 die 写在了 unlink 之前：
 #     die "Hash of the local file ... does not match - deleting download.\n";
 #     unlink "$target/$filename";        ← 位于 die 之后，永远不会执行
 # 于是坏文件永远留在 dl/（由 Actions cache 恢复而来），每次 make 都在同一处 Error 2

@@ -1,8 +1,8 @@
 # Oray X1 Pro ImmortalWrt 固件
 
 本仓库为 Oray X1 Pro 构建多配置固件（`none` / `openclash` / `homeproxy` / `vpn`）。源码固定为官方
-[ImmortalWrt `v25.12.1`](https://github.com/immortalwrt/immortalwrt/releases/tag/v25.12.1)
-（commit `a3378d1a2c15beb2faf4b0bce9c00f07143efa29`），避免构建结果随分支移动。
+[ImmortalWrt `v25.12.2`](https://github.com/immortalwrt/immortalwrt/releases/tag/v25.12.2)
+（commit `4fc16f2985a358bd43bb522e43f05395fcbd6ed5`），避免构建结果随分支移动。
 
 ## 固件内容
 
@@ -23,7 +23,7 @@ OpenClash 的内核（clash/meta）不随固件打包，首次使用需在 LuCI 
 
 ## X1 Pro 设备移植
 
-官方 `v25.12.1` 没有 X1 Pro 设备项。本仓库在构建时应用
+官方 `v25.12.2` 没有 X1 Pro 设备项。本仓库在构建时应用
 [`patches/0001-mediatek-filogic-add-oray-x1-pro.patch`](patches/0001-mediatek-filogic-add-oray-x1-pro.patch)，
 并加入 X1 Pro DTS。升级格式恢复为原仓库的 `sysupgrade.bin`，分区、MAC 和
 Wi-Fi 校准位置仍采用 X1 Pro 原布局：
